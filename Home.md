@@ -10,3 +10,14 @@ You will see how easy it is to implement these capabilities within your app.  Ri
 
 * Android
 * iOS
+
+# Concepts
+There are only a few key concepts within Magnet Message that you need to understand to integrate message into your app.
+
+## Message
+The Message is the center of Magnet Message - this is the thing that you send to different recipients in the platform.  Simply stated, it has a set of recipients (who you are sending the message to) and the content that needs to be delivered (what you are sending).
+
+Recipients are users (see below) which can be a single user or multiple users.  The message content is a set of name-value pairs that enable a basic structure for a single message to be organized into multiple parts.
+
+## User
+Users are the basic abstraction for who and from the message is sent.  Messages are sent from a user to a user or set of users.  This means that there will always be a "from" and "to".  If you want to enable sending a message from a user to another user, the originating user should be logged in.  In order to send a message to another user, the recipient must already be registered within the system.  
