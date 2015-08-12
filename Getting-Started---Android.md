@@ -1,4 +1,4 @@
-Getting Started
+# Getting Started
 
 1. Bootstrap SDK
 2. Register a user
