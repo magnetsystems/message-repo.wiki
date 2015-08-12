@@ -1,3 +1,4 @@
+Getting Started
 1. Bootstrap SDK
 2. Register a user
 3. Login
