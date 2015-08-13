@@ -82,6 +82,7 @@ MMXUser johnDoe = users.get(0);
 ````
 
 ##  Create and send the message
+Now we can create the message that we want to send, identify the recipients for the message and send the message.
 ````java
 HashSet<MMXid> recipients = new HashSet<MMXid>();
 recipients.add(new MMXid(johnDoe.getUsername()));
@@ -109,7 +110,7 @@ String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
 });
 ````
 ##  Receive the message
-
+Now, to receive a message that is sent from another user, we define a listener to listen for incoming messages.
 ````java
 MagnetMessage.OnMessageReceivedListener messageListener =
             new MagnetMessage.OnMessageReceivedListener() {
