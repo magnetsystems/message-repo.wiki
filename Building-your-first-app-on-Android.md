@@ -14,7 +14,7 @@ Download ````myapp.properties```` and place it in your new Android Studio projec
 ##  Initialize Magnet Message SDK
 It is common to initialize the Magnet Message SDK during the creation of the Application as below.
 
-```java
+````java
 import com.magnet.mmx.client.api.MagnetMessage;
 
 public void onCreate() {
@@ -22,18 +22,29 @@ public void onCreate() {
     MagnetMessage.init(this, R.raw.myapp);  // myapp.properties configures Magnet Message endpoints
     MagnetMessage.startSession(null);
 }
-```
+````
 
 ##  Register yourself as a User
 To send a message as a user, you need to register yourself as a user in Magnet Message.
 
-```java
+````java
 String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
-MMXUser user = new MMXUser().Builder().username(username).build();
-MMXUser.register(user, password, null);
-```
+MMXUser user = new MMXUser.Builder().username(username).build();
+MMXUser.register(user, password, new MagnetMessage.OnFinishedListener<Boolean>() {
+  @Override
+  public void onSuccess(Boolean aBoolean) {
+
+  }
+
+  @Override
+  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+  
+  }
+
+});
+````
 ##  Login as that User
 Once the user has been registered, we can now login as this registered user.
 
