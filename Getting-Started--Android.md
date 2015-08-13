@@ -55,7 +55,8 @@ MMXMessage message = new MMXMessage.Builder()
 ##  Receive the message
 
 ```java
-MagnetMessage.OnMessageReceivedListener messageListener = new MagnetMessage.OnMessageReceivedListener() {
+MagnetMessage.OnMessageReceivedListener messageListener = 
+   new MagnetMessage.OnMessageReceivedListener() {
       public boolean onMessageReceived(MMXMessage message) {
         Log.d(TAG, "onMessageReceived(): " + message.getId());
         for (Map.Entry<String, Object> entry : message.getContent().entrySet()) {
@@ -67,7 +68,7 @@ MagnetMessage.OnMessageReceivedListener messageListener = new MagnetMessage.OnMe
         return false;
       }
     };
-    MagnetMessage.registerListener(messageListener);
+MagnetMessage.registerListener(messageListener);
 ```
 ##  Advanced:  Wakeup users
 
