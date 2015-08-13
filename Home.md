@@ -6,10 +6,10 @@ Magnet Message is a platform for sending messages in your native mobile apps for
 
 You will see how easy it is to implement these capabilities within your app.  Right now, we've focused it on enabling User-to-User communication within your application. However as you stick with us, you'll see us continually adding more and more capabilities to make Magnet Message a complete platform that includes discussion groups, rich messages, targeting and much more in the future.
 
-## Getting Started
+## Building your first app
 
-* [Android](https://github.com/magnetsystems/message-repo/wiki/Getting-Started--Android)
-* [iOS](https://github.com/magnetsystems/message-repo/wiki/Getting-Started---iOS)
+* [Android](https://github.com/magnetsystems/message-repo/wiki/Building-your-first-app-on-Android)
+* [iOS](https://github.com/magnetsystems/message-repo/wiki/Building-your-first-app-on-iOS)
 
 # Concepts
 There are only a few key concepts within Magnet Message that you need to understand to integrate message into your app.
