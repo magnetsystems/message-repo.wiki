@@ -54,10 +54,21 @@ recipients.add(new MMXid("testuser"));
 HashMap<String, Object> content = new HashMap<String, Object>();
 content.put("foo", "bar");
 
+// Build the message
 MMXMessage message = new MMXMessage.Builder()
                                    .recipients(users)
                                    .content(content)
                                    .build();
+// Send the message
+String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
+      public void onSuccess(String result) {
+        assertNotNull(result);
+      }
+
+      public void onFailure(MagnetMessage.FailureCode code, Exception ex) {
+        fail();
+      }
+    });
 ```
 ##  Receive the message
 
