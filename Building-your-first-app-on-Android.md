@@ -48,24 +48,30 @@ MMXUser.register(user, password, new MagnetMessage.OnFinishedListener<Boolean>()
 ##  Login as that User
 Once the user has been registered, we can now login as this registered user.
 
-```java
-MMXUser.login(username, password, MagnetMessage.OnFinishedListener<Boolean> listener =
-            new MagnetMessage.OnFinishedListener<Boolean>() {
-      public void onSuccess(Boolean result) {
-        Log.d(TAG, "onSuccess: result=" + result);
-        synchronized (this) {
-          this.notify();
-        }
-      });
-```
+````java
+String username = "jane.doe";
+byte[] password = "magnet".getBytes();
+
+MMXUser.login(username, password, new MagnetMessage.OnFinishedListener<Void>() {
+  @Override
+  public void onSuccess(Void aVoid) {
+
+  }
+
+  @Override
+  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+
+  }
+});
+````
 
 ##  Get the users you want to send a message to
 To get all users whose name starts with a ````J````, use the code below.
 
-```java
+````java
 MMXUser.FindResult usersResult = MMXUser.findByName("J", 20);
 List<MMXUser> users = usersResult.users;
-```
+````
 
 ##  Create and send the message
 ```java
