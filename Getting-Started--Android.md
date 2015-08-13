@@ -1,6 +1,16 @@
 ## Background
 This Getting Started guide for Android will get you through how to build the Android Mobile app that will enable user-to-user chat within your Android app and across the platform to iOS users as well.  This will provide a step-by-step guide, complete with sample code.
 
+## Create a new App
+Create a new App on the Sandbox.
+
+![Create new App](https://dl.dropboxusercontent.com/u/25131624/FriendsOfMagnet/CreateNewApp.png)
+
+## Download configuration
+Download ````myapp.properties```` and include in it in your new Android Studio project.
+
+![Include myapp.properties in your new Xcode project](https://dl.dropboxusercontent.com/u/25131624/FriendsOfMagnet/IncludePropertiesInProject.png)
+
 ##  Initialize Magnet Message SDK
 It is common to initialize the Magnet Message SDK during the creation of the Application as below.
 
@@ -89,4 +99,3 @@ MagnetMessage.OnMessageReceivedListener messageListener =
 MagnetMessage.registerListener(messageListener);
 ```
 ##  Advanced:  Wakeup users
-
