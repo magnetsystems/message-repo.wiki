@@ -92,6 +92,7 @@ To get all users whose name starts with a ````J````, use the code below.
 ````
 
 ##  Create and send the message
+Now we can create the message that we want to send, identify the recipients for the message and send the message.
 ````objective-c
 // MMXUser *johnDoe ...
 MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[johnDoe]] messageContent:@{@"message": @"Hello"}];
@@ -104,6 +105,7 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 ````
 
 ##  Receive the message
+To be a recipient for incoming messages, notifications are leveraged to be able to listen for these incoming messages.
 ````objective-c
 - (void)viewDidLoad {
     [super viewDidLoad];
