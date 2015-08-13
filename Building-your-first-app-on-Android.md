@@ -129,13 +129,13 @@ To enable wakeup support through Google Cloud Messaging, you need to register an
 
 Populate these values into the your app's **Settings** on the [Sandbox](https://sandbox.magneteng.com).
 
-Download the properties file from Sandbox and place it in the app.  (<project dir>/app/src/main/res/raw/).
+Download the properties file from Sandbox and place it in the app.  `<project dir>/app/src/main/res/raw/`.
 
 ### Updating the AndroidManifest.xml
 Google Cloud Messaging has very specific requirements for AndroidManifest.xml.  Your app needs to:
 
-1. Declare a new permission (<permission>)
-2. "Use" that permission (<uses-permission>)
+1. Declare a new permission. `<permission>`
+2. "Use" that permission. `<uses-permission>`
 3. Protect GCM BroadcastReceiver with this permission
 4. Set the appropriate Intent filter for these messages. 
 
