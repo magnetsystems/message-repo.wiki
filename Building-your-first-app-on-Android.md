@@ -19,7 +19,7 @@ import com.magnet.mmx.client.api.MagnetMessage;
 
 public void onCreate() {
     ...
-    MagnetMessage.init(this, R.raw.MagnetMessageConfig);  // MagnetMessageConfig configures Magnet Message endpoints
+    MagnetMessage.init(this, R.raw.myapp);  // myapp.properties configures Magnet Message endpoints
     MagnetMessage.startSession(null);
 }
 ```
