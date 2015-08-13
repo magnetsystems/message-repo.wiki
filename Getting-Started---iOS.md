@@ -76,12 +76,12 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(didReceiveMessage:)
-                                                 name:kNotificationReceivedMessage
+                                                 name:MMXDidReceiveMessageNotification
                                                object:nil];
 }
 
 - (void)didReceiveMessage:(NSNotification *)notification {
-    MMXMessage *message = notification.userInfo[kMMXMessageKey];
+    MMXMessage *message = notification.userInfo[MagnetMessageKey];
     // Do something with the message
 }
 
