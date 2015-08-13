@@ -28,7 +28,14 @@ MMXUser.register(user, PASSWORD, null);
 Once the user has been registered, we can now login as this registered user.
 
 ```java
-MMXUser.login(username, password, null);
+MMXUser.login(username, password, MagnetMessage.OnFinishedListener<Boolean> listener =
+            new MagnetMessage.OnFinishedListener<Boolean>() {
+      public void onSuccess(Boolean result) {
+        Log.d(TAG, "onSuccess: result=" + result);
+        synchronized (this) {
+          this.notify();
+        }
+      });
 ```
 
 ##  Get the users you want to send a message to
