@@ -32,7 +32,7 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser().Builder().username(username).build();
-MMXUser.register(user, PASSWORD, null);
+MMXUser.register(user, password, null);
 ```
 ##  Login as that User
 Once the user has been registered, we can now login as this registered user.
