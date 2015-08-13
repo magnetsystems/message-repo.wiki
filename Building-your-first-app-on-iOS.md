@@ -130,6 +130,8 @@ To be a recipient for incoming messages, notifications are leveraged to be able 
 ##  Advanced:  Wakeup users
 If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of iOS: APNS.
 
+Prerequisite:  Configure APNS for your application.  Please see the detailed documentation [here](https://docs.magnet.com/message/ios/set-up-apns/) to setup APNS for your application.
+
 ````objective-c
 // In your AppDelegate
 #import <MMX/MMXRemoteNotification.h>
