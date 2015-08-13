@@ -27,7 +27,10 @@ pod 'MMX', :git => 'https://github.com/magnetsystems/message-ios.git', :branch =
 ##  Initialize Magnet Message SDK
 Initialize Magnet Message using the code below.
 ````objective-c
+// In your AppDelegate
 #import <MMX/MagnetAbstraction.h>
+
+@implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Initialize Magnet Message
@@ -35,6 +38,7 @@ Initialize Magnet Message using the code below.
     // Your code ...
 }
 
+@end
 
 ````
 
@@ -116,7 +120,7 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 
 ##  Advanced:  Wakeup users
 ````objective-c
-//In you AppDelegate
+// In your AppDelegate
 #import <MMX/MMXRemoteNotification.h>
 
 @implementation AppDelegate
@@ -138,4 +142,5 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 	}
 }
 
+@end
 ````
