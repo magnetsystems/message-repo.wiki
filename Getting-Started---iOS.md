@@ -115,6 +115,30 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 ````
 
 ##  Advanced:  Wakeup users
+````objective-c
+//In you AppDelegate
+#import <MMX/MMXRemoteNotification.h>
+
+@implementation AppDelegate
+
+- (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
+
+	//In the case of a silent notification use the following code to see if it is a wakeup notification
+	if ([MMXRemoteNotification isWakeupRemoteNotification:userInfo]) {
+		//Send local notification to the user or connect via MMXClient
+		completionHandler(UIBackgroundFetchResultNewData);
+	} else if ([MMXRemoteNotification isMMXRemoteNotification:userInfo]) {
+		NSLog(@"userInfo = %@",userInfo);
+		//Check if the message is designed to wake up the client
+		[MMXRemoteNotification acknowledgeRemoteNotification:userInfo completion:^(BOOL success) {
+			completionHandler(UIBackgroundFetchResultNewData);
+		}];
+	} else {
+		completionHandler(UIBackgroundFetchResultNoData);
+	}
+}
+
+````
 
 2. Register a user
 3. Login
