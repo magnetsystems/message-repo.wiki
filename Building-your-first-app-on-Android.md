@@ -71,32 +71,36 @@ To get all users whose name starts with a ````J````, use the code below.
 ````java
 MMXUser.FindResult usersResult = MMXUser.findByName("J", 20);
 List<MMXUser> users = usersResult.users;
+MMXUser johnDoe = users.get(0);
 ````
 
 ##  Create and send the message
-```java
+````java
 HashSet<MMXid> recipients = new HashSet<MMXid>();
-recipients.add(new MMXid("testuser"));
+recipients.add(new MMXid(johnDoe.getUsername()));
 
 HashMap<String, Object> content = new HashMap<String, Object>();
 content.put("foo", "bar");
 
 // Build the message
 MMXMessage message = new MMXMessage.Builder()
-                                   .recipients(users)
-                                   .content(content)
-                                   .build();
-// Send the message
-String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
-      public void onSuccess(String result) {
-        assertNotNull(result);
-      }
+                .recipients(recipients)
+                .content(content)
+                .build();
 
-      public void onFailure(MagnetMessage.FailureCode code, Exception ex) {
-        fail();
-      }
-    });
-```
+String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
+  @Override
+  public void onSuccess(String s) {
+
+  }
+
+  @Override
+  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+
+  }
+
+});
+````
 ##  Receive the message
 
 ```java
