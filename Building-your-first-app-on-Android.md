@@ -1,5 +1,5 @@
 ## Background
-This Getting Started guide for Android will get you through how to build the Android Mobile app that will enable user-to-user chat within your Android app and across the platform to iOS users as well.  This will provide a step-by-step guide, complete with sample code.
+This  guide for Android will get you through how to build a new Android Mobile app that will enable user-to-user chat within your Android app and across the platform to iOS users as well.  This will provide a step-by-step guide, complete with sample code.
 
 ## Create a new App
 Create a new App on the [Sandbox](https://sandbox.magneteng.com).
