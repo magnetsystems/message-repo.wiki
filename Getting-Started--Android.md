@@ -17,13 +17,13 @@ public void onCreate() {
 ##  Register yourself as a User
 To send a message as a user, you need to register yourself as a user in Magnet Message.
 
-```
+```java
 String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser().Builder().username(username).build();
 MMXUser.register(user, PASSWORD, null);
-
+```
 ##  Login as that User
 Once the user has been registered, we can now login as this registered user.
 
