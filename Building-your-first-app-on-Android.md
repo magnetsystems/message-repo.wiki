@@ -7,7 +7,7 @@ Create a new App on the [Sandbox](https://sandbox.magneteng.com).
 ![Create new App](https://dl.dropboxusercontent.com/u/25131624/FriendsOfMagnet/CreateNewApp.png)
 
 ## Download configuration
-Download ````myapp.properties```` and include in it in your new Android Studio project.
+Download ````myapp.properties```` and place it in your new Android Studio project under ````app/res/raw````
 
 ![Include myapp.properties in your new Xcode project](https://dl.dropboxusercontent.com/u/25131624/FriendsOfMagnet/IncludePropertiesInProject.png)
 
