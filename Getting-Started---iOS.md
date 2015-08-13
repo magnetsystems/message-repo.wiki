@@ -1,0 +1,101 @@
+## Background
+This Getting Started guide for iOS will get you through how to build the iOS Mobile app that will enable user-to-user chat within your iOS app and across the platform to Android users as well.  This will provide a step-by-step guide, complete with sample code.
+
+##  Initialize Magnet Message SDK
+Initialize Magnet Message using the code below.
+````objective-c
+#import <MMX/MagnetAbstraction.h>
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // Initialize Magnet Message
+    [MagnetMessage startSession];
+    // Your code ...
+}
+
+
+````
+
+##  Register yourself as a User
+````objective-c
+NSString *username = @"jane.doe";
+NSString *password = @"magnet";
+
+NSURLCredential *credential = [NSURLCredential credentialWithUser:username password:password persistence:NSURLCredentialPersistenceNone];
+
+MMXUser *user = [[MMXUser alloc] init];
+user.displayName = @"Jane Doe";
+user.email = @"jane.doe@magnet.com";
+[user registerWithCredentials:credential success:^{
+
+} failure:^(NSError *error) {
+    // error.code == 409 if the user already exists
+}];
+
+
+````
+
+##  Login as that User
+````objective-c
+NSURLCredential *credential = [NSURLCredential credentialWithUser:username.text password:password.text persistence:NSURLCredentialPersistenceNone];
+            
+[MMXUser logInWithCredentials:credential success:^(MMXUser *user) {
+
+} failure:^(NSError *error) {
+
+}];
+
+````
+
+##  Get the users you want to send a message to
+To get all users whose name starts with a ````J````, use the code below.
+````objective-c
+[MMXUser findByName:@"J" limit:20 success:^(int totalCount, NSArray *users) {
+                
+} failure:^(NSError *error) {
+                
+}];
+
+````
+
+##  Create and send the message
+````objective-c
+// MMXUser *johnDoe ...
+MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[johnDoe]] messageContent:@{@"message": @"Hello"}];
+[message sendWithSuccess:^{
+
+} failure:^(NSError *error) {
+
+}];
+
+````
+
+##  Receive the message
+````objective-c
+- (void)viewDidLoad {
+    [super viewDidLoad];
+
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(didReceiveMessage:)
+                                                 name:kNotificationReceivedMessage
+                                               object:nil];
+}
+
+- (void)didReceiveMessage:(NSNotification *)notification {
+    MMXMessage *message = notification.userInfo[kMMXMessageKey];
+    // Do something with the message
+}
+
+- (void)dealloc {
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+````
+
+##  Advanced:  Wakeup users
+
+2. Register a user
+3. Login
+4. List Users (some filters, limits)
+5. Send Message
+6. Receive Message
+7. APNs/GCM integration for wakeups
