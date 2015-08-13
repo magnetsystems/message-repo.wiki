@@ -8,8 +8,8 @@ You will see how easy it is to implement these capabilities within your app.  Ri
 
 ## Getting Started
 
-* [Android](https://github.com/magnetsystems/message-repo/wiki/Getting-Started---Android)
-* [iOS](https://github.com/magnetsystems/message-repo/wiki/Getting-Started---iOS)
+* [Android](https://github.com/magnetsystems/message-repo/wiki/Getting-Started--Android)
+* [iOS](https://github.com/magnetsystems/message-repo/wiki/Getting-Started--iOS)
 
 # Concepts
 There are only a few key concepts within Magnet Message that you need to understand to integrate message into your app.
