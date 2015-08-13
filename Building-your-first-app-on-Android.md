@@ -65,6 +65,13 @@ MMXUser.login(username, password, new MagnetMessage.OnFinishedListener<Void>() {
 });
 ````
 
+##  Get current user
+After logging in, to get the current user, use the code below.
+
+````java
+MMXUser currentUser = MMXUser.getCurrentUser();
+````
+
 ##  Get the users you want to send a message to
 To get all users whose name starts with a ````J````, use the code below.
 
