@@ -1,6 +1,19 @@
 ## Background
 This Getting Started guide for iOS will get you through how to build the iOS Mobile app that will enable user-to-user chat within your iOS app and across the platform to Android users as well.  This will provide a step-by-step guide, complete with sample code.
 
+## Installation with CocoaPods
+
+[CocoaPods](http://cocoapods.org) is a dependency manager for Objective-C, which automates and simplifies the process of using 3rd-party libraries like Magnet Message in your projects. See the ["Getting Started" guide for more information](https://cocoapods.org).
+
+### Podfile
+
+```ruby
+source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, '8.0'
+
+pod 'MMX', :git => 'https://github.com/magnetsystems/message-ios.git', :branch => 'friends_of_magnet'
+```
+
 ##  Initialize Magnet Message SDK
 Initialize Magnet Message using the code below.
 ````objective-c
