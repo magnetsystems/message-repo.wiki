@@ -103,20 +103,17 @@ String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
 ````
 ##  Receive the message
 
-```java
-MagnetMessage.OnMessageReceivedListener messageListener = 
-   new MagnetMessage.OnMessageReceivedListener() {
-      public boolean onMessageReceived(MMXMessage message) {
-        Log.d(TAG, "onMessageReceived(): " + message.getId());
-        for (Map.Entry<String, Object> entry : message.getContent().entrySet()) {
-          receivedContent.put(entry.getKey(), entry.getValue());
-        }
-        synchronized (this) {
-          this.notify();
-        }
-        return false;
-      }
-    };
+````java
+MagnetMessage.OnMessageReceivedListener messageListener =
+            new MagnetMessage.OnMessageReceivedListener() {
+              public boolean onMessageReceived(MMXMessage message) {
+                Log.d(TAG, "onMessageReceived(): " + message.getId());
+                for (Map.Entry<String, Object> entry : message.getContent().entrySet()) {
+                  //receivedContent.put(entry.getKey(), entry.getValue());
+                }
+                return false;
+              }
+            };
 MagnetMessage.registerListener(messageListener);
-```
+````
 ##  Advanced:  Wakeup users
