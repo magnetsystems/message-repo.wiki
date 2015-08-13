@@ -124,3 +124,62 @@ MagnetMessage.OnMessageReceivedListener messageListener =
 MagnetMessage.registerListener(messageListener);
 ````
 ##  Advanced:  Wakeup users
+### Configuration
+To enable wakeup support through Google Cloud Messaging, you need to register an app in the [Google Developer Console](https://developers.google.com/mobile/add) and enable Cloud Messaging.  After enabling Cloud Messaging for your app, you should receive a **Server API Key** and a **Sender ID**.
+
+Populate these values into the your app's **Settings** on the [Sandbox](https://sandbox.magneteng.com).
+
+Download the properties file from Sandbox and place it in the app.  (<project dir>/app/src/main/res/raw/).
+
+### Updating the AndroidManifest.xml
+Google Cloud Messaging has very specific requirements for AndroidManifest.xml.  Your app needs to:
+1.  Declare a new permission (<permission>)
+2.  "Use" that permission (<uses-permission>)
+3.  Protect GCM BroadcastReceiver with this permission
+4.  Set the appropriate Intent filter for these messages. 
+
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.magnet.demo.mmx.starter" >
+
+    <permission
+        android:name="com.magnet.demo.mmx.starter.permission.C2D_MESSAGE"
+        android:protectionLevel="signature" />
+
+    ...
+    <uses-permission android:name="com.magnet.demo.mmx.starter.permission.C2D_MESSAGE" />
+
+      ...
+        <receiver
+            android:name="com.magnet.mmx.client.MMXGcmBroadcastReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND" >
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+
+                <category android:name="com.magnet.demo.mmx.starter" />
+            </intent-filter>
+        </receiver>
+      ...
+</manifest>
+````
+### Implement and register the MMXClient.MMXWakeupListener
+It is up to you to decide how you should handle the wakeup.  An common implementation of the MMXWakeupListener is to just start the MagnetMessage session.:
+
+````java
+  public void onWakeupReceived(final Context applicationContext, Intent intent) {
+    MagnetMessage.registerListener(new MagnetMessage.OnMessageReceivedListener() {
+      public boolean onMessageReceived(MMXMessage mmxMessage) {
+        //handle these messages.
+        return false;
+      }
+    });
+    MagnetMessage.startSession(null);
+  }
+````
+
+And register your implementation with MMXClient:
+````java
+    // register a wakeup listener for GCM and/or timer in Application.onCreate()
+    MMXClient.registerWakeupListener(this, MyWakeupListener.class);
+````
