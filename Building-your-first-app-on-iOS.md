@@ -73,6 +73,13 @@ NSURLCredential *credential = [NSURLCredential credentialWithUser:username.text 
 
 ````
 
+##  Get current user
+After logging in, to get the current user, use the code below.
+
+````objective-c
+MMXUser *currentUser = [MMXUser currentUser];
+````
+
 ##  Get the users you want to send a message to
 To get all users whose name starts with a ````J````, use the code below.
 ````objective-c
