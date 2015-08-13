@@ -47,7 +47,10 @@ recipients.add(new MMXid("testuser"));
 HashMap<String, Object> content = new HashMap<String, Object>();
 content.put("foo", "bar");
 
-MMXMessage message = new MMXMessage.Builder().recipients(users).content(content).build();
+MMXMessage message = new MMXMessage.Builder()
+                                   .recipients(users)
+                                   .content(content)
+                                   .build();
 ```
 ##  Receive the message
 
