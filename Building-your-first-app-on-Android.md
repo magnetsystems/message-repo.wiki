@@ -125,6 +125,8 @@ MagnetMessage.OnMessageReceivedListener messageListener =
 MagnetMessage.registerListener(messageListener);
 ````
 ##  Advanced:  Wakeup users
+If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of Android: GCM.
+
 ### Configuration
 To enable wakeup support through Google Cloud Messaging, you need to register an app in the [Google Developer Console](https://developers.google.com/mobile/add) and enable Cloud Messaging.  After enabling Cloud Messaging for your app, you should receive a **Server API Key** and a **Sender ID**.
 
