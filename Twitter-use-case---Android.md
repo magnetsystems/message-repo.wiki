@@ -25,7 +25,6 @@ After discovering a channel, a Follow/Unfollow button can be displayed appropria
 ````java
 MMXChannel sfGiantsChannel = ...;
 if (sfGiantsChannel.isSubscribed()) {
-    NSLog(@"I'm following the Giants!")
     Log.d("follow", "I'm following the Giants!");
 }
 ````
