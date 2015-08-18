@@ -76,10 +76,11 @@ NSDateComponents *dateComponents = [[NSDateComponents alloc] init];
 dateComponents.hour = -1;
 
 NSCalendar *theCalendar = [NSCalendar currentCalendar];
-NSDate *anHourAgo = [theCalendar dateByAddingComponents:dateComponents toDate:[NSDate date] options:0];
+NSDate *now = [NSDate date];
+NSDate *anHourAgo = [theCalendar dateByAddingComponents:dateComponents toDate:now options:0];
 
 [sfGiantsChannel fetchMessagesFrom:anHourAgo
-                                to:[NSDate date]
+                                to:now
                              limit:100
                          ascending:NO
                            success:^(NSSet *messages) {
