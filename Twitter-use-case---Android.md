@@ -10,7 +10,7 @@ int limit = 10;
 String prefix = "SF";
 
 MMXChannel.channelsStartingWith(prefix, limit, new GetCallback<MMXChannel>() {
-  public void onSuccess(Set<MMXChannel> results) {
+  public void onSuccess(List<MMXChannel> results) {
   }
 
   public void onFailure(MagnetException e) {
@@ -71,7 +71,7 @@ To see other followers for a team, use the code below.
 ````java
 MMXChannel sfGiantsChannel = ...;
 sfGiantsChannel.getSubscribers(new GetCallback<MMXUser>() {
-  public void onSuccess(Set<MMXUser> results) {
+  public void onSuccess(List<MMXUser> results) {
   }
 
   public void onFailure(MagnetException e) {
@@ -92,7 +92,7 @@ int limit = 100;
 boolean ascending = false;
 
 sfGiantsChannel.fetchMessages(anHourAgo, now, limit, ascending, new GetCallback<MMXMessage>() {
-  public void onSuccess(int totalCount, Set<MMXMessage> results) {
+  public void onSuccess(int totalCount, List<MMXMessage> results) {
   }
 
   public void onFailure(MagnetException e) {
