@@ -40,12 +40,13 @@ To be a recipient for incoming invites, notifications are leveraged to be able t
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(didReceiveChannelInvite:)
-                                                 name:MMXDidReceiveChannelInvitationNotification
+                                                 name:MMXDidReceiveChannelInviteNotification
                                                object:nil];
 }
 
 - (void)didReceiveChannelInvite:(NSNotification *)notification {
     // Do something with the invite
+    MMXInvite *invite = notification.userInfo[MMXInviteKey];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
@@ -92,4 +93,35 @@ Jane can decline the invite using the code below.
 } failure:^(NSError *error) {
     
 }];
+````
+
+## Handling an invite response
+When an invite is accepted or declined by an invitee, the inviter can get notified using the following code.
+
+````objective-c
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(didReceiveChannelInviteResponse:)
+                                                 name:MMXDidReceiveChannelInviteResponseNotification
+                                               object:nil];
+}
+
+- (void)didReceiveChannelInviteResponse:(NSNotification *)notification {
+    MMXInviteResponse *inviteResponse = notification.userInfo[MMXInviteResponseKey];
+    NSString *message;
+    if (inviteResponse.accepted) {
+        message = @"accepted";
+    } else {
+        message = @"declined";
+    }
+    NSLog(@"%@ %@ invite to join %@", inviteResponse.sender.username, message, inviteResponse.channel.name);
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:(BOOL)animated];
+
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
 ````
