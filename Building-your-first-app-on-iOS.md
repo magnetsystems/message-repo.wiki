@@ -131,6 +131,39 @@ To be a recipient for incoming messages, notifications are leveraged to be able 
 
 ````
 
+##  Send a delivery confirmation
+Once a message is received, this is how a delivery confirmation can be sent.
+````objective-c
+MMXMessage *message = ...;
+[message sendDeliveryConfirmation];
+
+````
+
+##  Receive a delivery confirmation
+The sender of a message can receive the delivery confirmation for a sent message with the code below.
+````objective-c
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(didReceiveDeliveryConfirmation:)
+                                                 name:MMXDidReceiveDeliveryConfirmationNotification
+                                               object:nil];
+}
+
+- (void)didReceiveDeliveryConfirmation:(NSNotification *)notification {
+    MMXUser *recipient = notification.userInfo[MMXRecipientKey];
+    NSString *messageID = notification.userInfo[MMXMessageIDKey];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:(BOOL)animated];
+  
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+````
+
 ##  Advanced:  Wakeup users
 If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of iOS: APNS.
 
