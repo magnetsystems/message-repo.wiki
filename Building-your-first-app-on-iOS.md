@@ -138,6 +138,7 @@ Prerequisite:  Configure APNS for your application.  Please see the detailed doc
 
 ````objective-c
 // In your AppDelegate
+#import <MMX/MMX.h>
 
 @implementation AppDelegate
 
