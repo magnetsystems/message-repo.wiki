@@ -21,20 +21,20 @@ Download ````Configurations.plist```` and include in it in your new Xcode projec
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
-pod 'MMX', :git => 'https://github.com/magnetsystems/message-ios.git', :branch => 'friends_of_magnet'
+pod 'MMX', :git => 'https://github.com/magnetsystems/message-ios.git', :branch => 'api_simplification'
 ```
 
 ##  Initialize Magnet Message SDK
 Initialize Magnet Message using the code below.
 ````objective-c
 // In your AppDelegate
-#import <MMX/MagnetAbstraction.h>
+#import <MMX/MMX.h>
 
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     // Initialize Magnet Message
-    [MagnetMessage startSession];
+    [MMX setupWithConfiguration:@"default"];
     // Your code ...
 }
 
@@ -51,8 +51,7 @@ NSURLCredential *credential = [NSURLCredential credentialWithUser:username passw
 
 MMXUser *user = [[MMXUser alloc] init];
 user.displayName = @"Jane Doe";
-user.email = @"jane.doe@magnet.com";
-[user registerWithCredentials:credential success:^{
+[user registerWithCredential:credential success:^{
 
 } failure:^(NSError *error) {
     // error.code == 409 if the user already exists
@@ -63,9 +62,12 @@ user.email = @"jane.doe@magnet.com";
 
 ##  Login as that User
 ````objective-c
-NSURLCredential *credential = [NSURLCredential credentialWithUser:username.text password:password.text persistence:NSURLCredentialPersistenceNone];
+NSString *username = @"jane.doe";
+NSString *password = @"magnet";
+
+NSURLCredential *credential = [NSURLCredential credentialWithUser:username password:password persistence:NSURLCredentialPersistenceNone];
             
-[MMXUser logInWithCredentials:credential success:^(MMXUser *user) {
+[MMXUser logInWithCredential:credential success:^(MMXUser *user) {
 
 } failure:^(NSError *error) {
 
@@ -83,7 +85,7 @@ MMXUser *currentUser = [MMXUser currentUser];
 ##  Get the users you want to send a message to
 To get all users whose name starts with a ````J````, use the code below.
 ````objective-c
-[MMXUser findByName:@"J" limit:20 success:^(int totalCount, NSArray *users) {
+[MMXUser findByDisplayName:@"J" limit:20 success:^(int totalCount, NSArray *users) {
                 
 } failure:^(NSError *error) {
                 
@@ -107,8 +109,8 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 ##  Receive the message
 To be a recipient for incoming messages, notifications are leveraged to be able to listen for these incoming messages.
 ````objective-c
-- (void)viewDidLoad {
-    [super viewDidLoad];
+- (void)viewWillAppear:(BOOL)animated {
+	  [super viewWillAppear:animated];
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(didReceiveMessage:)
@@ -117,11 +119,13 @@ To be a recipient for incoming messages, notifications are leveraged to be able 
 }
 
 - (void)didReceiveMessage:(NSNotification *)notification {
-    MMXMessage *message = notification.userInfo[MagnetMessageKey];
+    MMXMessage *message = notification.userInfo[MMXMessageKey];
     // Do something with the message
 }
 
-- (void)dealloc {
+- (void)viewWillDisappear:(BOOL)animated {
+	  [super viewWillDisappear:(BOOL)animated];
+  
     [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 
@@ -134,7 +138,6 @@ Prerequisite:  Configure APNS for your application.  Please see the detailed doc
 
 ````objective-c
 // In your AppDelegate
-#import <MMX/MMXRemoteNotification.h>
 
 @implementation AppDelegate
 
