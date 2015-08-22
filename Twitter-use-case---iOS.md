@@ -8,66 +8,64 @@ Let's say we are interested in following San Francisco sports teams. To find all
 ````objective-c
 [MMXChannel channelsStartingWith:@"SF"
                            limit:10
-                         success:^(int totalCount, NSSet *channels) {
+                         success:^(int totalCount, NSArray *channels) {
  }
                          failure:^(NSError *error) {
         
 }];
+
 ````
 
-##  Show the Follow/Unfollow button
-After discovering a channel, a Follow/Unfollow button can be displayed appropriately using the code below.
+##  Check channel subscription
+After discovering a channel, check if the current user is subscribed to the channel using the code below.
 
 ````objective-c
 MMXChannel *sfGiantsChannel = ...;
 if (sfGiantsChannel.isSubscribed) {
-    NSLog(@"I'm following the Giants!")
+    NSLog(@"I'm following the Giants!");
 }
+
 ````
 
-##  Follow a team
-To follow a team, use the code below.
+##  Subscribe to a channel
+To subscribe to a channel use the code below.
 
 ````objective-c
 MMXChannel *sfGiantsChannel = ...;
-// If I'm not following the Giants already, follow them now.
-if (!sfGiantsChannel.isSubscribed) {
-    [sfGiantsChannel subscribeWithSuccess:^{
-        
-    } failure:^(NSError *error) {
-        
-    }];
-}
+[sfGiantsChannel subscribeWithSuccess:^{
+    
+} failure:^(NSError *error) {
+    
+}];
+
 ````
 
-##  Unfollow a team
-To unfollow a team, use the code below.
+##  Unsubscribe from a channel
+To unsubscribe from a channel, use the code below.
 
 ````objective-c
 MMXChannel *sfSealsChannel = ...;
-// If I'm following the Seals already, unfollow them now.
-if (sfSealsChannel.isSubscribed) {
-    [sfSealsChannel unSubscribeWithSuccess:^{
-        
-    } failure:^(NSError *error) {
-        
-    }];
-}
+[sfSealsChannel unSubscribeWithSuccess:^{
+    
+} failure:^(NSError *error) {
+    
+}];
+
 ````
 
-##  See who else is following the Giants
+##  Get channel subscribers 
 To see other followers for a team, use the code below.
 
 ````objective-c
 MMXChannel *sfGiantsChannel = ...;
-[sfGiantsChannel subscribersWithSuccess:^(NSSet *subscribers) {
+[sfGiantsChannel subscribersWithSuccess:^(int totalCount, NSArray *subscribers) {
         
 } failure:^(NSError *error) {
         
 }];
 ````
 
-##  Get Giants related content posted in the last hour
+##  Get messages published on a channel
 Use the code below.
 
 ````objective-c
@@ -79,13 +77,13 @@ NSCalendar *theCalendar = [NSCalendar currentCalendar];
 NSDate *now = [NSDate date];
 NSDate *anHourAgo = [theCalendar dateByAddingComponents:dateComponents toDate:now options:0];
 
-[sfGiantsChannel fetchMessagesFrom:anHourAgo
-                                to:now
-                             limit:100
-                         ascending:NO
-                           success:^(NSSet *messages) {
+[sfGiantsChannel fetchMessagesBetweenStartDate:anHourAgo
+                                       endDate:now
+                                         limit:10
+                                     ascending:NO
+                                       success:^(int totalCount, NSArray *messages) {
 
-                           } failure:^(NSError *error) {
+                                     } failure:^(NSError *error) {
 
-        }];
+            }];
 ````
