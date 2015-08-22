@@ -188,6 +188,12 @@ For example, a user can be redirected to the login screen on disconnect with the
     // Redirect to the login screen
 }
 
+- (void)viewWillDisappear:(BOOL)animated {
+    [super viewWillDisappear:(BOOL)animated];
+  
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
 ````
 
 ##  Advanced:  Wakeup users
