@@ -110,7 +110,10 @@ MMXMessage *message = [MMXMessage messageToRecipients:[NSSet setWithArray:@[john
 To be a recipient for incoming messages, notifications are leveraged to be able to listen for these incoming messages.
 ````objective-c
 - (void)viewWillAppear:(BOOL)animated {
-	  [super viewWillAppear:animated];
+    [super viewWillAppear:animated];
+    
+    // Indicate that you are ready to receive messages now!
+    [MMX enableIncomingMessages];
 
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(didReceiveMessage:)
@@ -160,6 +163,29 @@ The sender of a message can receive the delivery confirmation for a sent message
     [super viewWillDisappear:(BOOL)animated];
   
     [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+````
+
+## Handle disconnection
+For example, a user can be redirected to the login screen on disconnect with the code below.
+````objective-c
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(didDisconnect:)
+                                                 name:MMXDidDisconnectNotification
+                                               object:nil];
+
+}
+
+- (void)didDisconnect:(NSNotification *)notification {
+    
+    // Indicate that you are not ready to receive messages now!
+    [MMX disableIncomingMessages];
+    
+    // Redirect to the login screen
 }
 
 ````
