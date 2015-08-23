@@ -39,15 +39,15 @@ user.register(password, new MMX.OnFinishedListener<Void>() {
 
   @Override
   public void onFailure(MMX.FailureCode failureCode, Exception e) {
-            switch (failureCode) {
-              case REGISTRATION_INVALID_USERNAME:
-                //handle a registration failure...
-                break;
-              default:
-                //show an error
-                Log.e(TAG, "register() error: " + failureCode, throwable);
-                Toast.makeText(LoginActivity.this,
-                        "Oops.  Please try again.", Toast.LENGTH_LONG).show();
+    switch (failureCode) {
+      case REGISTRATION_INVALID_USERNAME:
+        //handle a registration failure...
+        break;
+      default:
+        //show an error
+        Log.e(TAG, "register() error: " + failureCode, throwable);
+        Toast.makeText(LoginActivity.this,
+                "Oops.  Please try again.", Toast.LENGTH_LONG).show();
   }
 
 });
