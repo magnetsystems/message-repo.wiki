@@ -32,13 +32,11 @@ byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser.Builder().username(username).build();
 user.register(password, new MMX.OnFinishedListener<Void>() {
-  @Override
   public void onSuccess(Void aVoid) {
     //Successful registration.  login?
     ...
   }
 
-  @Override
   public void onFailure(MMX.FailureCode failureCode, Exception e) {
     switch (failureCode) {
       case REGISTRATION_INVALID_USERNAME:
@@ -51,7 +49,6 @@ user.register(password, new MMX.OnFinishedListener<Void>() {
         Toast.makeText(LoginActivity.this,
                 "Oops.  Please try again.", Toast.LENGTH_LONG).show();
   }
-
 });
 ````
 ##  Login as that User
@@ -62,14 +59,12 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMX.login(username, password, new MMX.OnFinishedListener<Void>() {
-  @Override
   public void onSuccess(Void aVoid) {
     //success!
     //if an EventListener has already been registered, start receiving messages
     MMX.enableIncomingMessages(true);
   }
 
-  @Override
   public void onFailure(MMX.FailureCode failureCode, Exception e) {
     switch (failureCode) {
       case SERVER_AUTH_FAILED:
