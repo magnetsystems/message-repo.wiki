@@ -31,9 +31,9 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser.Builder().username(username).build();
-user.register(password, new MMX.OnFinishedListener<Boolean>() {
+user.register(password, new MMX.OnFinishedListener<Void>() {
   @Override
-  public void onSuccess(Boolean aBoolean) {
+  public void onSuccess(Void aVoid) {
 
   }
 
