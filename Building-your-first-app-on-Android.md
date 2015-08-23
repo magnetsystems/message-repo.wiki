@@ -93,13 +93,13 @@ To get all users whose name starts with a ````J````, use the code below.
 
 ````java
 MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMXUser.OnFinishedListener<ListResult<MMXUser>>() {
-  @Override
   public void onSuccess(ListResult<MMXUser> users) {
-    MMXUser johnDoe = users.get(0);
-    ...
+    if (users.totalCount > 0) {
+      MMXUser johnDoe = users.items.get(0);
+      ...
+    }
   }
 
-  @Override
   public void onFailure(MMX.FailureCode failureCode, Exception e) {
 
   }
