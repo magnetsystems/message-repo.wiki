@@ -31,7 +31,7 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser.Builder().username(username).build();
-MMXUser.register(user, password, new MMX.OnFinishedListener<Boolean>() {
+user.register(password, new MMX.OnFinishedListener<Boolean>() {
   @Override
   public void onSuccess(Boolean aBoolean) {
 
@@ -75,9 +75,18 @@ MMXUser currentUser = MMX.getCurrentUser();
 To get all users whose name starts with a ````J````, use the code below.
 
 ````java
-MMXUser.FindResult usersResult = MMXUser.findByName("J", 20);
-List<MMXUser> users = usersResult.users;
-MMXUser johnDoe = users.get(0);
+MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMXUser.OnFinishedListener<ListResult<MMXUser>>() {
+  @Override
+  public void onSuccess(ListResult<MMXUser> users) {
+    MMXUser johnDoe = users.get(0);
+    ...
+  }
+
+  @Override
+  public void onFailure(MMX.FailureCode failureCode, Exception e) {
+
+  }
+});
 ````
 
 ##  Create and send the message
@@ -86,7 +95,7 @@ Now we can create the message that we want to send, identify the recipients for 
 HashSet<MMXUser> recipients = new HashSet<MMXUser>();
 recipients.add(johnDoe);
 
-HashMap<String, Object> content = new HashMap<String, Object>();
+HashMap<String, String> content = new HashMap<String, String>();
 content.put("foo", "bar");
 
 // Build the message
