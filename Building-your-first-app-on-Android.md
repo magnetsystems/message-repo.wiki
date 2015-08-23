@@ -15,12 +15,11 @@ Download ````myapp.properties```` and place it in your new Android Studio projec
 It is common to initialize the Magnet Message SDK during the creation of the Application as below.
 
 ````java
-import com.magnet.mmx.client.api.MagnetMessage;
+import com.magnet.mmx.client.api.MMX;
 
 public void onCreate() {
     ...
-    MagnetMessage.init(this, R.raw.myapp);  // myapp.properties configures Magnet Message endpoints
-    MagnetMessage.startSession(null);
+    MMX.init(this, R.raw.myapp);  // myapp.properties configures Magnet Message endpoints
 }
 ````
 
@@ -32,14 +31,14 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser.Builder().username(username).build();
-MMXUser.register(user, password, new MagnetMessage.OnFinishedListener<Boolean>() {
+MMXUser.register(user, password, new MMX.OnFinishedListener<Boolean>() {
   @Override
   public void onSuccess(Boolean aBoolean) {
 
   }
 
   @Override
-  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Exception e) {
   
   }
 
@@ -52,14 +51,14 @@ Once the user has been registered, we can now login as this registered user.
 String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
-MMXUser.login(username, password, new MagnetMessage.OnFinishedListener<Void>() {
+MMX.login(username, password, new MMX.OnFinishedListener<Void>() {
   @Override
   public void onSuccess(Void aVoid) {
 
   }
 
   @Override
-  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Exception e) {
 
   }
 });
@@ -69,7 +68,7 @@ MMXUser.login(username, password, new MagnetMessage.OnFinishedListener<Void>() {
 After logging in, to get the current user, use the code below.
 
 ````java
-MMXUser currentUser = MMXUser.getCurrentUser();
+MMXUser currentUser = MMX.getCurrentUser();
 ````
 
 ##  Get the users you want to send a message to
@@ -84,8 +83,8 @@ MMXUser johnDoe = users.get(0);
 ##  Create and send the message
 Now we can create the message that we want to send, identify the recipients for the message and send the message.
 ````java
-HashSet<MMXid> recipients = new HashSet<MMXid>();
-recipients.add(new MMXid(johnDoe.getUsername()));
+HashSet<MMXUser> recipients = new HashSet<MMXUser>();
+recipients.add(johnDoe);
 
 HashMap<String, Object> content = new HashMap<String, Object>();
 content.put("foo", "bar");
@@ -96,14 +95,14 @@ MMXMessage message = new MMXMessage.Builder()
                 .content(content)
                 .build();
 
-String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
+String messageId = message.send(new MMX.OnFinishedListener<String>() {
   @Override
   public void onSuccess(String s) {
 
   }
 
   @Override
-  public void onFailure(MagnetMessage.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Exception e) {
 
   }
 
@@ -112,8 +111,8 @@ String messageId = message.send(new MagnetMessage.OnFinishedListener<String>() {
 ##  Receive the message
 Now, to receive a message that is sent from another user, we define a listener to listen for incoming messages.
 ````java
-MagnetMessage.OnMessageReceivedListener messageListener =
-            new MagnetMessage.OnMessageReceivedListener() {
+MMX.EventListener eventListener =
+            new MMX.OnMessageReceivedListener() {
               public boolean onMessageReceived(MMXMessage message) {
                 Log.d(TAG, "onMessageReceived(): " + message.getId());
                 for (Map.Entry<String, Object> entry : message.getContent().entrySet()) {
@@ -122,7 +121,7 @@ MagnetMessage.OnMessageReceivedListener messageListener =
                 return false;
               }
             };
-MagnetMessage.registerListener(messageListener);
+MMX.registerListener(eventListener);
 ````
 ##  Advanced:  Wakeup users
 If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of Android: GCM.
@@ -168,17 +167,16 @@ Google Cloud Messaging has very specific requirements for AndroidManifest.xml.  
 </manifest>
 ````
 ### Implement and register the MMXClient.MMXWakeupListener
-It is up to you to decide how you should handle the wakeup.  An common implementation of the MMXWakeupListener is to just start the MagnetMessage session.:
+It is up to you to decide how you should handle the wakeup.  An common implementation of the MMXWakeupListener is to just start the MMX session.:
 
 ````java
   public void onWakeupReceived(final Context applicationContext, Intent intent) {
-    MagnetMessage.registerListener(new MagnetMessage.OnMessageReceivedListener() {
+    MMX.registerListener(new MMX.EventListener() {
       public boolean onMessageReceived(MMXMessage mmxMessage) {
         //handle these messages.
         return false;
       }
     });
-    MagnetMessage.startSession(null);
   }
 ````
 
