@@ -84,6 +84,7 @@ MMX.login(username, password, new MMX.OnFinishedListener<Void>() {
 After logging in, to get the current user, use the code below.
 
 ````java
+//getCurrentUser() will return null if not currently logged in
 MMXUser currentUser = MMX.getCurrentUser();
 ````
 
