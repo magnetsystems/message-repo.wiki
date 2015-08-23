@@ -34,14 +34,16 @@ MMXUser user = new MMXUser.Builder().username(username).build();
 user.register(password, new MMX.OnFinishedListener<Void>() {
   @Override
   public void onSuccess(Void aVoid) {
-
+    //Successful registration.  login?
+    ...
   }
 
   @Override
   public void onFailure(MMX.FailureCode failureCode, Exception e) {
     switch (failureCode) {
       case REGISTRATION_INVALID_USERNAME:
-        //handle a registration failure...
+        //handle a registration failure
+        ...
         break;
       default:
         //show an error
