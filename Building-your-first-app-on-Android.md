@@ -204,7 +204,7 @@ When an MMX wakeup event occurs, the MMX SDK will broadcast the Intent registere
           return false;
         }
       });
-      MMX.login();
+      MMX.login(...);
     }
   }
 ````
