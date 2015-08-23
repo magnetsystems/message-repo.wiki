@@ -37,7 +37,7 @@ user.register(password, new MMX.OnFinishedListener<Void>() {
     ...
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
     switch (failureCode) {
       case REGISTRATION_INVALID_USERNAME:
         //handle a registration failure
@@ -65,7 +65,7 @@ MMX.login(username, password, new MMX.OnFinishedListener<Void>() {
     MMX.enableIncomingMessages(true);
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
     switch (failureCode) {
       case SERVER_AUTH_FAILED:
         //login failed, probably an incorrect password
@@ -100,7 +100,7 @@ MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMXUser.OnFinis
     }
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
 
   }
 });
@@ -122,16 +122,14 @@ MMXMessage message = new MMXMessage.Builder()
                 .build();
 
 String messageId = message.send(new MMX.OnFinishedListener<String>() {
-  @Override
-  public void onSuccess(String s) {
-
+  public void onSuccess(String id) {
+    //success
+    
   }
 
-  @Override
-  public void onFailure(MMX.FailureCode failureCode, Exception e) {
+  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
 
   }
-
 });
 ````
 ##  Receive the message
