@@ -191,22 +191,35 @@ Google Cloud Messaging has very specific requirements for AndroidManifest.xml.  
       ...
 </manifest>
 ````
-### Implement and register the MMXClient.MMXWakeupListener
-It is up to you to decide how you should handle the wakeup.  An common implementation of the MMXWakeupListener is to just start the MMX session.:
+### Implement and register an intent to broadcast MMX.registerWakeupBroadcast()
+When an MMX wakeup event occurs, the MMX SDK will broadcast the Intent registered with MMX.registerWakeupBroadcast().  It is up to you to decide what to do with this intent.  An common implementation is to implement a BroadcastReceiver that starts the MMX session in the onReceive():
 
 ````java
-  public void onWakeupReceived(final Context applicationContext, Intent intent) {
-    MMX.registerListener(new MMX.EventListener() {
-      public boolean onMessageReceived(MMXMessage mmxMessage) {
-        //handle these messages.
-        return false;
-      }
-    });
+  public class MyBroadcastReceiver extends BroadcastReceiver {
+    public void onReceive(Context context, Intent intent) {
+      Log.d(TAG, "onReceive(): received intent: " + intent);
+      MMX.registerListener(new MMX.EventListener() {
+        public boolean onMessageReceived(MMXMessage mmxMessage) {
+          //handle these messages.
+          return false;
+        }
+      });
+      MMX.login();
+    }
   }
 ````
 
-And register your implementation with MMXClient:
+Ensure you declare this receiver in the AndroidManifest.xml:
 ````java
-    // register a wakeup listener for GCM and/or timer in Application.onCreate()
-    MMXClient.registerWakeupListener(this, MyWakeupListener.class);
+        <receiver android:name=".MyBroadcastReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.mypackage.myapp.MY_ACTION" />
+            </intent-filter>
+        </receiver>
+````
+
+And register your intent with MMX:
+````java
+    Intent intent = new Intent("com.mypackage.myapp.MY_ACTION");
+    MMX.registerWakeupBroadcast(intent);
 ````
