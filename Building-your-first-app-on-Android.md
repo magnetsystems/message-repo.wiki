@@ -177,6 +177,21 @@ MMX.EventListener messageListener = new MMX.EventListener() {
 MMX.registerListener(messageListener);
 ````
 
+## Handling disconnection
+Occasionally MMX may get logged out and will disconnect.  To handle this scenario, override the method on the EventListener.
+````java
+MMX.EventListener messageListener = new MMX.EventListener() {
+  public boolean onMessageReceived(MMXMessage message) {
+    return false;
+  }
+
+  public boolean onLoginRequired(MMX.LoginReason reason) {
+    MMX.login(...);
+    return false;
+  }
+};
+````
+
 ##  Advanced:  Wakeup users
 If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of Android: GCM.
 
