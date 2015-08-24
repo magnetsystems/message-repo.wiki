@@ -25,25 +25,40 @@ mmxChannel.create(new CreateCallback() {
 Users can be invited to join a channel using the code below.
 
 ````java
-MMXUser janeDoe = ...;
-String message = "Let's use Slack for MMX!";
+    MMXUser janeDoe = ...;
+    String message = "Let's use Slack for MMX!";
+    channel.inviteUser(janeDoe, message, new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+      public void onSuccess(MMXChannel.MMXInvite result) {
+        //success
+      }
 
-mmxChannel.inviteUser(janeDoe, message, new InviteCallback() {
-  public void onSuccess(MMXInvite invite) {
-  }
-  
-  public void onFailure(MagnetException e) {
-      // e.getCode();
-  }
-});                                                 
+      public void onFailure(MMX.FailureCode code, Throwable ex) {
+        Log.e(TAG, "Exception caught: " + code, ex);
+      }
+    });
 ````
 
 ##  Receive the invite
 To be a recipient for incoming invites, notifications are leveraged to be able to listen for these incoming invites.
 ````java
-// Receive message code goes here
-// TBD
+    MMX.EventListener inviteListener = new MMX.EventListener() {
+      public boolean onMessageReceived(MMXMessage message) {
+        return false;
+      }
 
+      @Override
+      public boolean onInviteReceived(MMXChannel.MMXInvite invite) {
+        String comment = invite.getInviteInfo().getComment();
+        //display something for the user to accept or decline
+        ...
+        invite.accept("Great, thanks!", null);
+        // OR
+        invite.decline("Sorry", null);
+        ...
+        return true; //consume this event
+      }
+    };
+    MMX.registerListener(inviteListener);
 ````
 
 ##  Display channel information from invite
