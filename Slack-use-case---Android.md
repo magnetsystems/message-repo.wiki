@@ -43,24 +43,19 @@ mmxChannel.inviteUser(janeDoe, message, new MMX.OnFinishedListener<MMXChannel.MM
 ##  Receive the invite
 To be a recipient for incoming invites, notifications are leveraged to be able to listen for these incoming invites.
 ````java
-    MMX.EventListener inviteListener = new MMX.EventListener() {
-      public boolean onMessageReceived(MMXMessage message) {
-        return false;
-      }
+MMX.EventListener inviteListener = new MMX.EventListener() {
+  public boolean onMessageReceived(MMXMessage message) {
+    return false;
+  }
 
-      @Override
-      public boolean onInviteReceived(MMXChannel.MMXInvite invite) {
-        String comment = invite.getInviteInfo().getComment();
-        //display something for the user to accept or decline
-        ...
-        invite.accept("Great, thanks!", null);
-        // OR
-        invite.decline("Sorry", null);
-        ...
-        return true; //consume this event
-      }
-    };
-    MMX.registerListener(inviteListener);
+  @Override
+  public boolean onInviteReceived(MMXChannel.MMXInvite invite) {
+    String comment = invite.getInviteInfo().getComment();
+    //display something for the user to accept or decline
+    ...
+  }
+};
+MMX.registerListener(inviteListener);
 ````
 
 ##  Display channel information from invite
@@ -73,7 +68,7 @@ janeDoeInvite.getMessage(); // returns @"Let's use Slack for MMX!"
 janeDoeInvite.getSender(); // returns inviter
 
 MMXChannel mmxChannel = janeDoeInvite.getChannel();
-mmxChannel.getOwner(); // returns creator
+mmxChannel.getOwnerUsername(); // returns creator
 mmxChannel.getName(); // returns @"MMX"
 mmxChannel.getSummary(); // returns @"Let's use Slack for team communication regarding MMX"
 ````
@@ -82,12 +77,13 @@ mmxChannel.getSummary(); // returns @"Let's use Slack for team communication reg
 Jane can accept the invite using the code below.
 
 ````java
-janeDoeInvite.accept(new InviteCallback() {
-  public void onSuccess(MMXInvite invite) {
+janeDoeInvite.accept("Great! Thanks.", new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+  public void onSuccess(MMXChannel.MMXInvite result) {
+    //success
   }
-  
-  public void onFailure(MagnetException e) {
-      // e.getCode();
+
+  public void onFailure(MMX.FailureCode code, Throwable ex) {
+    Log.e(TAG, "Exception caught: " + code, ex);
   }
 });
 ````
@@ -96,12 +92,13 @@ janeDoeInvite.accept(new InviteCallback() {
 Jane can decline the invite using the code below.
 
 ````java
-janeDoeInvite.decline(new InviteCallback() {
-  public void onSuccess(MMXInvite invite) {
+janeDoeInvite.decline("Sorry.", new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+  public void onSuccess(MMXChannel.MMXInvite result) {
+    //success
   }
-  
-  public void onFailure(MagnetException e) {
-      // e.getCode();
+
+  public void onFailure(MMX.FailureCode code, Throwable ex) {
+    Log.e(TAG, "Exception caught: " + code, ex);
   }
 });
 ````
