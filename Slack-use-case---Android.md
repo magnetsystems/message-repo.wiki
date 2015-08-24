@@ -102,3 +102,23 @@ janeDoeInvite.decline("Sorry.", new MMX.OnFinishedListener<MMXChannel.MMXInvite>
   }
 });
 ````
+
+##  Receiving the response to an invitation
+The inviter can receive Jane's response.
+
+````java
+MMX.EventListener inviteListener = new MMX.EventListener() {
+  public boolean onMessageReceived(MMXMessage message) {
+    return false;
+  }
+
+  @Override
+  public boolean onInviteResponseReceived(MMXChannel.MMXInviteResponse inviteResponse) {
+    boolean accepted = inviteResponse.isAccepted();
+    String responseText = inviteResponse.getResponseText();
+    ...
+    return true; //consume the event
+  }
+};
+MMX.registerListener(inviteListener);
+````
