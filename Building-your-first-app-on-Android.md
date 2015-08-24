@@ -92,7 +92,7 @@ MMXUser currentUser = MMX.getCurrentUser();
 To get all users whose name starts with a ````J````, use the code below.
 
 ````java
-MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMXUser.OnFinishedListener<ListResult<MMXUser>>() {
+MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMX.OnFinishedListener<ListResult<MMXUser>>() {
   public void onSuccess(ListResult<MMXUser> users) {
     if (users.totalCount > 0) {
       MMXUser johnDoe = users.items.get(0);
@@ -148,6 +148,35 @@ MMX.EventListener eventListener =
 MMX.registerListener(eventListener);
 //be sure to make the corresponding call to MMX.unregisterListener(eventListener) to prevent leaking the listener
 ````
+## Delivery confirmations
+Upon receiving a message, the receiver can acknowledge the message.
+````java
+receivedMessage.acknowledge(new MMX.OnFinishedListener<Void>() {
+  public void onSuccess(Void aVoid) {
+    //success!
+  }
+
+  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
+    Log.e(TAG, "Exception: " + failureCode, throwable);
+  }
+};
+````
+
+The sender will get the acknowledgement through the EventListener.
+````java
+MMX.EventListener messageListener = new MMX.EventListener() {
+  public boolean onMessageReceived(MMXMessage message) {
+    return false;
+  }
+
+  public boolean onMessageAcknowledgementReceived(MMXUser from, String messageId) {
+    //handle the acknowledgement
+    return false;
+  }
+};
+MMX.registerListener(messageListener);
+````
+
 ##  Advanced:  Wakeup users
 If a message is sent to a user who is registered, but not currently online, we provide the capability to provide a mechanism to notify the app that there is a pending incoming message.  This leverages the platform's push technology - in the case of Android: GCM.
 
