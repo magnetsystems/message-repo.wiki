@@ -11,12 +11,12 @@ String channelSummary = "Let's use Slack for team communication regarding MMX";
 
 MMXChannel mmxChannel = new MMXChannel.Builder().name(channelName).summary(channelSummary).build();
 
-mmxChannel.create(new MMX.OnFinishedListener<MMXChannel>() {
+mmxChannel.create(new MMXChannel.OnFinishedListener<MMXChannel>() {
   public void onSuccess(MMXChannel result) {
     //success
   }
 
-  public void onFailure(MMX.FailureCode code, Throwable ex) {
+  public void onFailure(MMXChannel.FailureCode code, Throwable ex) {
     Log.e(TAG, "Exception caught: " + code, ex);
     createResult.set(false);
   }
@@ -29,12 +29,12 @@ Users can be invited to join a channel using the code below.
 ````java
 MMXUser janeDoe = ...;
 String message = "Let's use Slack for MMX!";
-mmxChannel.inviteUser(janeDoe, message, new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+mmxChannel.inviteUser(janeDoe, message, new MMXChannel.OnFinishedListener<MMXChannel.MMXInvite>() {
   public void onSuccess(MMXChannel.MMXInvite result) {
     //success
   }
 
-  public void onFailure(MMX.FailureCode code, Throwable ex) {
+  public void onFailure(MMXChannel.FailureCode code, Throwable ex) {
     Log.e(TAG, "Exception caught: " + code, ex);
   }
 });
@@ -77,12 +77,12 @@ mmxChannel.getSummary(); // returns @"Let's use Slack for team communication reg
 Jane can accept the invite using the code below.
 
 ````java
-janeDoeInvite.accept("Great! Thanks.", new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+janeDoeInvite.accept("Great! Thanks.", new MMXChannel.OnFinishedListener<MMXChannel.MMXInvite>() {
   public void onSuccess(MMXChannel.MMXInvite result) {
     //success
   }
 
-  public void onFailure(MMX.FailureCode code, Throwable ex) {
+  public void onFailure(MMXChannel.FailureCode code, Throwable ex) {
     Log.e(TAG, "Exception caught: " + code, ex);
   }
 });
@@ -92,12 +92,12 @@ janeDoeInvite.accept("Great! Thanks.", new MMX.OnFinishedListener<MMXChannel.MMX
 Jane can decline the invite using the code below.
 
 ````java
-janeDoeInvite.decline("Sorry.", new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+janeDoeInvite.decline("Sorry.", new MMXChannel.OnFinishedListener<MMXChannel.MMXInvite>() {
   public void onSuccess(MMXChannel.MMXInvite result) {
     //success
   }
 
-  public void onFailure(MMX.FailureCode code, Throwable ex) {
+  public void onFailure(MMXChannel.FailureCode code, Throwable ex) {
     Log.e(TAG, "Exception caught: " + code, ex);
   }
 });
