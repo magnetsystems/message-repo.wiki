@@ -31,23 +31,26 @@ String username = "jane.doe";
 byte[] password = "magnet".getBytes();
 
 MMXUser user = new MMXUser.Builder().username(username).build();
-user.register(password, new MMX.OnFinishedListener<Void>() {
+user.register(password, new MMXUser.OnFinishedListener<Void>() {
   public void onSuccess(Void aVoid) {
     //Successful registration.  login?
     ...
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
-    switch (failureCode) {
-      case REGISTRATION_INVALID_USERNAME:
-        //handle a registration failure
-        ...
-        break;
-      default:
-        //show an error
-        Log.e(TAG, "register() error: " + failureCode, throwable);
-        Toast.makeText(LoginActivity.this,
-                "Oops.  Please try again.", Toast.LENGTH_LONG).show();
+  public void onFailure(MMXUser.FailureCode failureCode, Throwable throwable) {
+    if (MMXUser.FailureCode.REGISTRATION_INVALID_USERNAME.equals(failureCode)) {
+      //handle a registration failure
+      ...
+      break;
+    } else if (MMXUser.FailureCode.REGISTRATION_USER_ALREADY_EXISTS.equals(failureCode)) {
+      //handle a registration failure
+      ...
+    } else {
+      //show an error
+      Log.e(TAG, "register() error: " + failureCode, throwable);
+      Toast.makeText(LoginActivity.this,
+              "Oops.  Please try again.", Toast.LENGTH_LONG).show();
+    }
   }
 });
 ````
@@ -66,15 +69,13 @@ MMX.login(username, password, new MMX.OnFinishedListener<Void>() {
   }
 
   public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
-    switch (failureCode) {
-      case SERVER_AUTH_FAILED:
+    if (MMX.FailureCode.SERVER_AUTH_FAILED.equals(failureCode)) {
         //login failed, probably an incorrect password
         ...
-        break;
-      default:
-        Log.e(TAG, "loginHelper() error: " + failureCode, throwable);
-        Toast.makeText(LoginActivity.this,
-                "Oops.  Please try again.", Toast.LENGTH_LONG).show();
+    } else {
+      Log.e(TAG, "loginHelper() error: " + failureCode, throwable);
+      Toast.makeText(LoginActivity.this,
+              "Oops.  Please try again.", Toast.LENGTH_LONG).show();
     }
   }
 });
@@ -92,7 +93,7 @@ MMXUser currentUser = MMX.getCurrentUser();
 To get all users whose name starts with a ````J````, use the code below.
 
 ````java
-MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMX.OnFinishedListener<ListResult<MMXUser>>() {
+MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMXUser.OnFinishedListener<ListResult<MMXUser>>() {
   public void onSuccess(ListResult<MMXUser> users) {
     if (users.totalCount > 0) {
       MMXUser johnDoe = users.items.get(0);
@@ -100,7 +101,7 @@ MMXUser.FindResult usersResult = MMXUser.findByName("J", 20, new MMX.OnFinishedL
     }
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
+  public void onFailure(MMXUser.FailureCode failureCode, Throwable throwable) {
 
   }
 });
@@ -121,13 +122,13 @@ MMXMessage message = new MMXMessage.Builder()
                 .content(content)
                 .build();
 
-String messageId = message.send(new MMX.OnFinishedListener<String>() {
+String messageId = message.send(new MMXMessage.OnFinishedListener<String>() {
   public void onSuccess(String id) {
     //success
     
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
+  public void onFailure(MMXMessage.FailureCode failureCode, Throwable throwable) {
 
   }
 });
@@ -151,12 +152,12 @@ MMX.registerListener(eventListener);
 ## Delivery confirmations
 Upon receiving a message, the receiver can acknowledge the message.
 ````java
-receivedMessage.acknowledge(new MMX.OnFinishedListener<Void>() {
+receivedMessage.acknowledge(new MMXMessage.OnFinishedListener<Void>() {
   public void onSuccess(Void aVoid) {
     //success!
   }
 
-  public void onFailure(MMX.FailureCode failureCode, Throwable throwable) {
+  public void onFailure(MMXMessage.FailureCode failureCode, Throwable throwable) {
     Log.e(TAG, "Exception: " + failureCode, throwable);
   }
 };
