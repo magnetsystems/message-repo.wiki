@@ -11,31 +11,33 @@ String channelSummary = "Let's use Slack for team communication regarding MMX";
 
 MMXChannel mmxChannel = new MMXChannel.Builder().name(channelName).summary(channelSummary).build();
 
-mmxChannel.create(new CreateCallback() {
-  public void onSuccess() {
+mmxChannel.create(new MMX.OnFinishedListener<MMXChannel>() {
+  public void onSuccess(MMXChannel result) {
+    //success
   }
-  
-  public void onFailure(MagnetException e) {
-      // e.getCode();
+
+  public void onFailure(MMX.FailureCode code, Throwable ex) {
+    Log.e(TAG, "Exception caught: " + code, ex);
+    createResult.set(false);
   }
-});                                                 
+});
 ````
 
 ##  Invite users
 Users can be invited to join a channel using the code below.
 
 ````java
-    MMXUser janeDoe = ...;
-    String message = "Let's use Slack for MMX!";
-    channel.inviteUser(janeDoe, message, new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
-      public void onSuccess(MMXChannel.MMXInvite result) {
-        //success
-      }
+MMXUser janeDoe = ...;
+String message = "Let's use Slack for MMX!";
+mmxChannel.inviteUser(janeDoe, message, new MMX.OnFinishedListener<MMXChannel.MMXInvite>() {
+  public void onSuccess(MMXChannel.MMXInvite result) {
+    //success
+  }
 
-      public void onFailure(MMX.FailureCode code, Throwable ex) {
-        Log.e(TAG, "Exception caught: " + code, ex);
-      }
-    });
+  public void onFailure(MMX.FailureCode code, Throwable ex) {
+    Log.e(TAG, "Exception caught: " + code, ex);
+  }
+});
 ````
 
 ##  Receive the invite
