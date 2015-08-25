@@ -1,6 +1,21 @@
 ## Background
 This use-case represents the public forum use-case and will be used to validate the existing APIs and drive new ones.
 
+## Create Public Channel
+To create a Magnet Message Channel, we can use the code below.
+````objective-c
+MMXChannel *mmxChannel = [MMXChannel channelWithName:@"SF Giants"
+                                             summary:@"Get the inside scoop on the San Francisco Giants"];
+ 
+mmxChannel.isPublic = YES;
+ 
+[mmxChannel createWithSuccess:^{
+ 
+} failure:^(NSError *error) {
+ 
+}];  
+````
+
 ## Discover channels
 
 Let's say we are interested in following San Francisco sports teams. To find all channels starting with ````SF````, we can use the code below.
