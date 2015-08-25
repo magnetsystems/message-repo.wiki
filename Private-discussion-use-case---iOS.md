@@ -9,8 +9,8 @@ To create a channel, use the code below.
 MMXChannel *mmxChannel = [MMXChannel channelWithName:@"CompanyPolicies"
                                              summary:@"Stay upto date with the company policies"];
 
-// To make it public, set isPublic = YES like:
-// mmxChannel.isPublic = YES;
+// By DEFAULT, channels are created as private, but setting it anyways for clarity
+mmxChannel.isPublic = FALSE;
 
 [mmxChannel createWithSuccess:^{
        
