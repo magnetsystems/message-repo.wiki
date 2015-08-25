@@ -9,7 +9,11 @@ To create a ````MMX```` channel, we can use the code below.
 String channelName = "MMX";
 String channelSummary = "Let's use Slack for team communication regarding MMX";
 
-MMXChannel mmxChannel = new MMXChannel.Builder().name(channelName).summary(channelSummary).build();
+MMXChannel mmxChannel = new MMXChannel.Builder()
+                                      .name(channelName)
+                                      .summary(channelSummary)
+                                      .setPublic(false)
+                                      .build();
 
 mmxChannel.create(new MMXChannel.OnFinishedListener<MMXChannel>() {
   public void onSuccess(MMXChannel result) {
