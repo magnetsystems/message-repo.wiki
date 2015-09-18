@@ -11,5 +11,4 @@ In order to send an in-app message to a single user or set of users, there are a
 3. Compose the message that you wish to send.
 4. Send the message.
 
-
 ## Sending a Public Forum Message
