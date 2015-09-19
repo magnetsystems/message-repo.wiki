@@ -25,6 +25,10 @@ To send a message, you need to decide whom you wish to send the message to.  The
 http://<server>:<port>/mmxmgmt/api/v1/users?name=<Display Name pattern>
 ```
 
+> *NOTE:* 
+> For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
+> For installations, the server port by default is 5221
+
 To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
 
 * Find all users *
@@ -70,17 +74,27 @@ The response object will be a JSON as follows:
 ```
 
 2. **Compose the message:**
-The message that you would want to send to the users.  The message content can be a set of "name-value" pairs that can be delivered as a message.
+The message that you would want to send to the users.  The message content can be a set of "name-value" pairs that can be delivered as a message.  This should be set as JSON list of name-value pairs.
+
+The following represents the content name value pairs of 'message' and 'date'.
+```
+{"message":"Your order is ready for pick up.", "date":"09192015"}
+```
+
+3. Send the message.
+To send a message, we now collect the results of the prior requests to pull together the necessary elements for this request.  To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
 
 ```
  curl -X POST \
             -H "X-mmx-app-id: <valid-app-id>" \
             -H "X-mmx-api-key: <valid-api-key>" \
             -H "Content-Type: application/json" \
-            -d '{"recipientUsernames": ["super"],"content": "{message:Your order is ready for pick up.}","receipt": false' \
-            http://localhost:5220/mmxmgmt/api/v1/send_message
+            -d '{"recipientUsernames": ["user1", "user2"],"content": {"message":"Your order is ready for pick up.", "date":"09192019},"receipt": false' \
+            https://\<server name\>:\<server port\>/mmxmgmt/api/v1/send_message
 ```
 
-3. Send the message.
+> *NOTE:* 
+> For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
+> For installations, the server port by default is 5221
 
 ## Sending a Public Forum Message
