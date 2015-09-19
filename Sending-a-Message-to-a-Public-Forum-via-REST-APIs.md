@@ -65,7 +65,7 @@ curl -X GET\
             "topic": "company_announcements",
             "collection": false,
             "subscriptionCount": 1,
-            "description": "Channel for company-wide",
+            "description": "Channel for company-wide announcements",
             "displayName": "Company Announcements",
             "creationDate": "2015-04-15T19:10:49.838Z",
             "modificationDate": "2015-04-15T19:10:49.840Z",
@@ -81,8 +81,8 @@ curl -X GET\
             "topic": "lunch_buddies",
             "collection": false,
             "subscriptionCount": 0,
-            "description": "All about startups",
-            "displayName": "Start Ups",
+            "description": "The hardest decision of the day",
+            "displayName": "Lunch Buddies",
             "creationDate": "2015-04-16T05:41:43.012Z",
             "modificationDate": "2015-04-16T05:41:43.014Z",
             "persistent": true,
@@ -99,3 +99,23 @@ curl -X GET\
     "size": 100
 }
 ```
+
+
+| Name          | Description           |
+| ------------- | ----------------------|
+|topic	Topic   |identifier
+|collection	|Boolean notes if the topic is part of a collection|
+|subscriptionCount|	Number of subscribers to the topic|
+|description	|Description of the topic|
+|displayName	|Display name to use for the topic|
+|creationDate	|Topic creation date and time|
+|modificationDate  |Date and time the topic was last modified|
+|persistent	|Boolean notes if the topic is persistent|
+|maxItems	|Maximum number of items in the topic|
+|maxPayloadSize	|Sets the maximum payload size|
+|publisherType	|Sets who is allowed to publish to the topic|
+|tags	|Lists tags that are associated with the topic|
+subscriptionEnabled	Boolean notes if subscription is enabled for the topic
+total	Total number of topics returned
+offset	Number of results skipped
+size	Number of results that were allowed to be returned
