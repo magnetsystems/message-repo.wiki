@@ -119,3 +119,11 @@ curl -X GET\
 |total	|Total number of topics returned|
 |offset	|Number of results skipped|
 |size	|Number of results that were allowed to be returned|
+
+### Compose the message to Send ###
+The message that you would want to send to the channel.  The message content can be a set of "name-value" pairs that can be delivered as a message.  This should be set as JSON list of name-value pairs.
+
+The following represents the content name value pairs of 'message' and 'date'.
+```
+{"message":"Company Lunch is Served.", "cuisine":"Italian"}
+```
