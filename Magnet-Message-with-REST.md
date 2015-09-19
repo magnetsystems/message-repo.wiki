@@ -17,5 +17,7 @@ http://<servername>:5220/mmxmgmt/api/
 https://<servername>:5221/mmxmgmt/api/
 
 > NOTE:
+
 > For Sandbox, the server and port are: https://prod-mmx-001.magnet.com:5221
+
 > For installations, the server port by default is 5221
