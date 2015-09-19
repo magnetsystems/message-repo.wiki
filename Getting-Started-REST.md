@@ -26,12 +26,14 @@ http://<server>:<port>/mmxmgmt/api/v1/users?name=<Display Name pattern>
 ```
 
 > *NOTE:* 
+
 > For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
+
 > For installations, the server port by default is 5221
 
 To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
 
-* Find all users *
+*Find all users*
 ```
 curl -X GET\
   -H "X-mmx-app-id:<app_id>" \
@@ -39,7 +41,7 @@ curl -X GET\
   -H "Content-Type: application/json" https://localhost:5221/mmxmgmt/api/v1/users
 ```
 
-* Find users that match the pattern 'j' *
+*Find users that match the pattern 'j'*
 ```
 curl -X GET\
   -H "X-mmx-app-id:<app_id>" \
@@ -89,12 +91,13 @@ To send a message, we now collect the results of the prior requests to pull toge
             -H "X-mmx-app-id: <valid-app-id>" \
             -H "X-mmx-api-key: <valid-api-key>" \
             -H "Content-Type: application/json" \
-            -d '{"recipientUsernames": ["user1", "user2"],"content": {"message":"Your order is ready for pick up.", "date":"09192019},"receipt": false' \
-            https://\<server name\>:\<server port\>/mmxmgmt/api/v1/send_message
+            -d '{"recipientUsernames": ["user1", "user2"], \
+            "content": {"message":"Your order is ready for pick up.", "date":"09192019},"receipt": false' \
+            https://<server name>:<server port>/mmxmgmt/api/v1/send_message
 ```
 
-> *NOTE:* 
-> For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
-> For installations, the server port by default is 5221
+> *NOTE:*
 
-## Sending a Public Forum Message
+> For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
+
+> For installations, the server port by default is 5221
