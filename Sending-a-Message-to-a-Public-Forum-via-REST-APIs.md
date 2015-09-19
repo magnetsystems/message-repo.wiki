@@ -141,7 +141,6 @@ To send a message, we now collect the results of the prior requests to pull toge
             -d '{"content": {"message":"Company lunch is served",
 			 "messageType":"normal",
 			 "contentType":"text"
-			}}' \  https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/company_announcements/publish
-
-curl -X POST -H "X-mmx-app-id:gx4ieq8sj0r" -H "X-mmx-api-key:d93ad8bb-2684-4446-a152-76893bf09928" -H "Content-Type: application/json" -d '{"content": {"message":"I would like to recommend a new restaurant to you all", "messageType":"normal", "contentType":"text"}}' https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/<channel name>/publish
+			}}' \  
+            https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/company_announcements/publish
 ```
