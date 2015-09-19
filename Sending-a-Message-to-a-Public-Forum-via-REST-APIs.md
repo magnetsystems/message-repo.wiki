@@ -115,7 +115,7 @@ curl -X GET\
 |maxPayloadSize	|Sets the maximum payload size|
 |publisherType	|Sets who is allowed to publish to the topic|
 |tags	|Lists tags that are associated with the topic|
-subscriptionEnabled	Boolean notes if subscription is enabled for the topic
-total	Total number of topics returned
-offset	Number of results skipped
-size	Number of results that were allowed to be returned
+|subscriptionEnabled	|Boolean notes if subscription is enabled for the topic|
+|total	|Total number of topics returned|
+|offset	|Number of results skipped|
+|size	|Number of results that were allowed to be returned|
