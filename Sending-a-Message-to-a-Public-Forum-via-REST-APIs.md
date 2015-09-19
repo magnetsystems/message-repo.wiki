@@ -22,4 +22,36 @@ Using the REST APIs you can send a message to any Public Forum.  The following w
 
 ### Decide on which Channel to send a message to:
 
+To send a message, you need to decide which Channel you wish to send the message to. The "GET Topic" REST API is the best way to retrieve these Channels.
 
+> NOTE:  The term "Topic" is used here instead of Channel.  This is a temporary inconsistency which will be addressed in a subsequent release.
+
+```
+http://<server>:<port>/mmxmgmt/api/v1/topics?topicName=<Display Name pattern>
+```
+
+> *NOTE:* 
+
+> For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
+
+> For installations, the server port by default is 5221
+
+The following 'CURL' command will illustrate a request that finds a Channel by a name pattern.
+
+*Find all channels*
+```
+curl -X GET\
+    -H "X-mmx-app-id:<app_id>" \
+    -H "X-mmx-api-key:<api_key> \
+    -H "Content-Type: application/json"
+    http://localhost:5220/mmxmgmt/api/v1/topics
+```
+
+*Find channels that match the pattern "comp"*
+```
+curl -X GET\
+    -H "X-mmx-app-id:<app_id>" \
+    -H "X-mmx-api-key:<api_key> \
+    -H "Content-Type: application/json"
+    http://localhost:5220/mmxmgmt/api/v1/topics?topicName="comp"
+```
