@@ -18,7 +18,7 @@ After logging into the Console, you should select the app you wish to send messa
 ## Sending an In-App Message
 Using the REST APIs, messages can be sent to specific users within a specific application.  The following will describe a step-by-step process for sending a message to a user.
 
-1. **Decide on whom you wish to address the message to:**  
+### Decide on whom you wish to address the message to:  
 To send a message, you need to decide whom you wish to send the message to.  The "GET User" REST API is the best way to retrieve these users.
 
 ```
@@ -75,7 +75,7 @@ The response object will be a JSON as follows:
 }
 ```
 
-2. **Compose the message:**
+### Compose the message:
 The message that you would want to send to the users.  The message content can be a set of "name-value" pairs that can be delivered as a message.  This should be set as JSON list of name-value pairs.
 
 The following represents the content name value pairs of 'message' and 'date'.
@@ -83,7 +83,7 @@ The following represents the content name value pairs of 'message' and 'date'.
 {"message":"Your order is ready for pick up.", "date":"09192015"}
 ```
 
-3. Send the message.
+### Send the message.
 To send a message, we now collect the results of the prior requests to pull together the necessary elements for this request.  To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
 
 ```
@@ -101,3 +101,40 @@ To send a message, we now collect the results of the prior requests to pull toge
 > For Sandbox, the server and port are:  https://prod-mmx-001.magnet.com:5221
 
 > For installations, the server port by default is 5221
+
+The response object with be a JSON payload as follows:
+
+```
+{
+  "count": {
+    "requested": 3,
+    "sent": 1,
+    "unsent": 2
+  },
+  "sentList": [
+    {
+      "messageId": "bc7aadf5a52ffa93488db04ba273a51a",
+      "deviceId": null,
+      "recipientUsername": "jen"
+    }
+  ],
+  "unsentList": [
+    {
+      "recipientUsername": "amazingjoe",
+      "code": 48,
+      "message": "Username not found"
+    },
+    {
+      "recipientUsername": "xyz",
+      "code": 48,
+      "message": "Username not found"
+    }
+  ]
+}
+```
+
+| Name          | Description           |
+| ------------- | ----------------------|
+|count	        | **requested:** Count of devices matching the request; **sent:** Count of devices the message is sent to; **unsent:** Count of devices the message was NOT sent to|
+| sentList      | **messageId:** Identifier for the message; **deviceId:** Device identifier the message is sent to (“null” in this example, since the recipientUserId was used to send the message); **recipientUsername:** Identifier for the person the message is sent to|
+| unsentList    | **recipientUsername:** Identifier for the person the message is sent to; **code:** Error code (numeric value other than 200); **message:** Error message indicating the reason message delivery failed|
