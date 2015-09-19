@@ -134,5 +134,15 @@ The following represents the content name value pairs of 'message' and 'date'.
 To send a message, we now collect the results of the prior requests to pull together the necessary elements for this request.  To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
 
 ```
-curl -X POST -H "X-mmx-app-id:gx4ieq8sj0r" -H "X-mmx-api-key:d93ad8bb-2684-4446-a152-76893bf09928" -H "Content-Type: application/json" -d '{"content": {"message":"I would like to recommend a new restaurant to you all", "messageType":"normal", "contentType":"text"}}' https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/company_announcements/publish
+ curl -X POST \
+            -H "X-mmx-app-id: <valid-app-id>" \
+            -H "X-mmx-api-key: <valid-api-key>" \
+            -H "Content-Type: application/json" \
+            -d '{"content": {"message":"Company dinner is served",
+			 "messageType":"normal",
+			 "contentType":"text"
+			}' \
+            http://01.magnet.com:5221/mmxmgmt/api/v1/topics/company_announcements/publish
+
+curl -X POST -H "X-mmx-app-id:gx4ieq8sj0r" -H "X-mmx-api-key:d93ad8bb-2684-4446-a152-76893bf09928" -H "Content-Type: application/json" -d '{"content": {"message":"I would like to recommend a new restaurant to you all", "messageType":"normal", "contentType":"text"}}' https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/<channel name>/publish
 ```
