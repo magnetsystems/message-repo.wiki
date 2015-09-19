@@ -1,4 +1,4 @@
-# Magnet Message REST APIs
+# Creating your first REST Integration
 
 ## Background
 Magnet Message also offers the ability to call key Message functionality via our simple REST API.  Through the REST API, Server developers can have access to key functionality that can be useful in sending targeted messages to users or broadcasts to channels.  The following documentation will discuss each of these APIs in more detail.
