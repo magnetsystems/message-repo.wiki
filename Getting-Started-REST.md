@@ -3,19 +3,84 @@
 ## Background
 Magnet Message also offers the ability to call key Message functionality via our simple REST API.  Through the REST API, Server developers can have access to key functionality that can be useful in sending targeted messages to users or broadcasts to channels.  The following documentation will discuss each of these APIs in more detail.
 
-## Sending an In-App Message
-Using the REST APIs, messages can be sent directly to a user or a set of users.  To ensure that the REST APIs are used appropriately, only those applications that know the app-id and api-secret are allowed to send messages to users.  This also means that messages are sent to an user's app, not to a specific user per-se.
+## Getting Your Credentials
+To ensure that the REST APIs are used appropriately, only those applications that know the app-id and api-secret are allowed to send messages to users.  This also means that messages are sent to an user's app, not to a specific user per-se.
 
-The following will describe a step-by-step process for sending a message to a user.
-
-1. **Identify and obtain the credentials for the app:** 
 An authentic "APP ID" & "Magnet Message API Key" are the necessary credentials for a REST API to send a message to a set of users within a specific application.  These credentials can be found in the Magnet Message Console.
-> For users of Sandbox, the Console is found at [https://sandbox.magnet.com/message](https://sandbox.magnet.com/message)
-> For installations, the Console is found at https://<servername>:3000
+
+> * For users of Sandbox, the Console is found at [https://sandbox.magnet.com/message](https://sandbox.magnet.com/message)
+> * For installations, the Console is found at https://\<servername\>:3000
+
 After logging into the Console, you should select the app you wish to send messages to and go to the "Settings" menu.  From there you should locate the  "APP ID" & "Magnet Message API Key" as seen in the following diagram.
+
 ![](https://raw.githubusercontent.com/wiki/magnetsystems/message-repo/images/ScreenShotAppIdAPIKey.png)
-2. Next, you should have the user name for the users that you want to send the message.
-3. Compose the message that you wish to send.
-4. Send the message.
+
+## Sending an In-App Message
+Using the REST APIs, messages can be sent to specific users within a specific application.  The following will describe a step-by-step process for sending a message to a user.
+
+1. **Decide on whom you wish to address the message to:**  
+To send a message, you need to decide whom you wish to send the message to.  The "GET User" REST API is the best way to retrieve these users.
+
+```
+http://<server>:<port>/mmxmgmt/api/v1/users?name=<Display Name pattern>
+```
+
+To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
+
+* Find all users *
+```
+curl -X GET\
+  -H "X-mmx-app-id:<app_id>" \
+  -H "X-mmx-api-key:<api_key> \
+  -H "Content-Type: application/json" https://localhost:5221/mmxmgmt/api/v1/users
+```
+
+* Find users that match the pattern 'j' *
+```
+curl -X GET\
+  -H "X-mmx-app-id:<app_id>" \
+  -H "X-mmx-api-key:<api_key> \
+  -H "Content-Type: application/json" https://localhost:5221/mmxmgmt/api/v1/users?name=j
+```
+
+The response object will be a JSON as follows:
+
+```
+{
+    "size": 10,
+    "offset": 0,
+    "total": 2,
+    "results": [
+        {
+            "username": "johndoe",
+            "name": "John Doe",
+            "email": "john.doe@magnet.com",
+            "creationDate": "2015-02-25T19:37:17.815+0000",
+            "modificationDate": "2015-02-25T19:37:17.815+0000"
+        },
+        {
+            "username": "janedoe",
+            "name": "Jane Doe",
+            "email": "jane.doe@magnet.com"",
+            "creationDate": "2015-02-25T19:37:17.600+0000",
+            "modificationDate": "2015-02-25T19:37:17.600+0000"
+        }
+    ]
+}
+```
+
+2. **Compose the message:**
+The message that you would want to send to the users.  The message content can be a set of "name-value" pairs that can be delivered as a message.
+
+```
+ curl -X POST \
+            -H "X-mmx-app-id: <valid-app-id>" \
+            -H "X-mmx-api-key: <valid-api-key>" \
+            -H "Content-Type: application/json" \
+            -d '{"recipientUsernames": ["super"],"content": "{message:Your order is ready for pick up.}","receipt": false' \
+            http://localhost:5220/mmxmgmt/api/v1/send_message
+```
+
+3. Send the message.
 
 ## Sending a Public Forum Message
