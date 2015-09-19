@@ -49,11 +49,13 @@ curl -X GET\
 
 *Find channels that match the pattern "comp"*
 ```
-curl -X GET\
-    -H "X-mmx-app-id:<app_id>" \
-    -H "X-mmx-api-key:<api_key> \
-    -H "Content-Type: application/json"
-    https://localhost:5221/mmxmgmt/api/v1/topics?topicName="comp"
+ curl -X POST \
+     -H "X-mmx-app-id: <valid-app-id>" \
+     -H "X-mmx-api-key: <valid-api-key>" \
+     -H "Content-Type: application/json" \
+     -d '{"content":"I would like to recommend a new restaurant to you all",
+	"messageType":"normal","contentType":"text"}' \         
+         http://localhost:5220/mmxmgmt/api/v1/topics/restaurant/publish
 ```
 
 *The response object with be a JSON payload as follows:*
@@ -126,4 +128,11 @@ The message that you would want to send to the channel.  The message content can
 The following represents the content name value pairs of 'message' and 'date'.
 ```
 {"message":"Company Lunch is Served.", "cuisine":"Italian"}
+```
+
+### Send the message to the Public Forum (Channel)  ###
+To send a message, we now collect the results of the prior requests to pull together the necessary elements for this request.  To make this request, the APP_ID and API_KEY must be provided as part of the HTTP Header.  The following `CURL` command will be able to make the proper request:
+
+```
+curl -X POST -H "X-mmx-app-id:gx4ieq8sj0r" -H "X-mmx-api-key:d93ad8bb-2684-4446-a152-76893bf09928" -H "Content-Type: application/json" -d '{"content": {"message":"I would like to recommend a new restaurant to you all", "messageType":"normal", "contentType":"text"}}' https://prod-mmx-001.magnet.com:5221/mmxmgmt/api/v1/topics/company_announcements/publish
 ```
