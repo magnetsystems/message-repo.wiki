@@ -44,7 +44,7 @@ curl -X GET\
     -H "X-mmx-app-id:<app_id>" \
     -H "X-mmx-api-key:<api_key> \
     -H "Content-Type: application/json"
-    http://localhost:5220/mmxmgmt/api/v1/topics
+    https://localhost:5221/mmxmgmt/api/v1/topics
 ```
 
 *Find channels that match the pattern "comp"*
@@ -53,5 +53,49 @@ curl -X GET\
     -H "X-mmx-app-id:<app_id>" \
     -H "X-mmx-api-key:<api_key> \
     -H "Content-Type: application/json"
-    http://localhost:5220/mmxmgmt/api/v1/topics?topicName="comp"
+    https://localhost:5221/mmxmgmt/api/v1/topics?topicName="comp"
+```
+
+*The response object with be a JSON payload as follows:*
+
+```
+{
+    "results": [
+        {
+            "topic": "company_announcements",
+            "collection": false,
+            "subscriptionCount": 1,
+            "description": "Channel for company-wide",
+            "displayName": "Company Announcements",
+            "creationDate": "2015-04-15T19:10:49.838Z",
+            "modificationDate": "2015-04-15T19:10:49.840Z",
+            "persistent": true,
+            "maxItems": 43200,
+            "maxPayloadSize": 2097152,
+            "publisherType": "anyone",
+            "tags": [
+            ],
+            "subscriptionEnabled": true
+        },
+        {
+            "topic": "lunch_buddies",
+            "collection": false,
+            "subscriptionCount": 0,
+            "description": "All about startups",
+            "displayName": "Start Ups",
+            "creationDate": "2015-04-16T05:41:43.012Z",
+            "modificationDate": "2015-04-16T05:41:43.014Z",
+            "persistent": true,
+            "maxItems": 43200,
+            "maxPayloadSize": 2097152,
+            "publisherType": "anyone",
+            "tags": [
+            ],
+            "subscriptionEnabled": true
+        }
+    ],
+    "total": 2,
+    "offset": 0,
+    "size": 100
+}
 ```
