@@ -281,11 +281,15 @@ User.register(new UserRegistrationInfo.Builder()
         .password("magnet")
         .build(), new ApiCallback<User>() {
   public void success(User user) {
-    Log.d(TAG, "register user succeeded");
+
   }
 
   public void failure(ApiError apiError) {
-    Log.d(TAG, "register user failed because: " + apiError);
+    if (apiError.getKind() == 409) {
+        // If a user is already already registered automatically login
+    } else {
+
+    }
   }
 });
 ```
