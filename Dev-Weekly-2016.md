@@ -111,7 +111,7 @@ channel.publish(message.getMmxMessage(), new MMXChannel.OnFinishedListener<Strin
 });
 ```
 
-## Recieve a Message
+## Receive a Message
 
 ```
 override func viewDidLoad() {
